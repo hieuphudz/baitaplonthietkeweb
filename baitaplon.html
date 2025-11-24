@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nông Trại Xanh - Du Lịch Trải Nghiệm</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cấu hình Tailwind cho font Inter và màu sắc chủ đạo -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'farm-green': '#4CAF50',
+                        'farm-brown': '#A0522D',
+                        'farm-cream': '#FFFDD0',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* CSS cho hiệu ứng cuộn mượt và font */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50%;
+            height: 4px;
+            background-color: #4CAF50;
+            border-radius: 9999px;
+        }
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Thanh Điều Hướng (Navigation Bar) -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#home" class="text-2xl font-bold text-farm-green hover:text-farm-brown transition duration-300">
+                    Nông Trại Xanh
+                </a>
+                
+                <!-- Menu trên Desktop -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-farm-green transition duration-300 font-medium">Trang Chủ</a>
+                    <a href="#tours" class="text-gray-600 hover:text-farm-green transition duration-300 font-medium">Tour & Trải Nghiệm</a>
+                    <a href="#reviews" class="text-gray-600 hover:text-farm-green transition duration-300 font-medium">Đánh Giá & Liên Hệ</a>
+                </div>
+
+                <!-- Nút Đặt Chỗ Nhanh -->
+                <button onclick="document.getElementById('quick-booking-section').scrollIntoView()" class="hidden md:inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-full shadow-sm text-white bg-farm-green hover:bg-green-700 transition duration-300">
+                    Đặt Chỗ Ngay
+                </button>
+
+                <!-- Nút Menu Mobile (Hamburger) - Chỉ hiện trên Mobile -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-farm-green p-2 rounded-md">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Menu Mobile (Ẩn mặc định) -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t border-gray-100">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100" onclick="hideMobileMenu()">Trang Chủ</a>
+                <a href="#tours" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100" onclick="hideMobileMenu()">Tour & Trải Nghiệm</a>
+                <a href="#reviews" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100" onclick="hideMobileMenu()">Đánh Giá & Liên Hệ</a>
+                <button onclick="document.getElementById('quick-booking-section').scrollIntoView(); hideMobileMenu();" class="w-full text-left px-3 py-2 rounded-full text-base font-medium text-white bg-farm-green hover:bg-green-700 mt-2">
+                    Đặt Chỗ Nhanh
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. TRANG CHỦ (#home) -->
+    <main>
+        <section id="home" class="py-16 md:py-24 bg-farm-cream">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Hero Section -->
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl sm:text-6xl font-extrabold text-farm-green leading-tight mb-4">
+                        Khám Phá Thiên Nhiên, Trải Nghiệm Làm Nông
+                    </h1>
+                    <p class="text-xl text-gray-700 max-w-3xl mx-auto mb-8">
+                        Rời xa khói bụi thành phố, đắm mình vào không gian xanh mát và tự tay thu hoạch những nông sản tươi ngon.
+                    </p>
+                    <a href="#tours" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full shadow-lg text-white bg-farm-brown hover:bg-farm-green transition duration-300 transform hover:scale-105">
+                        Xem Các Tour Trải Nghiệm
+                    </a>
+                </div>
+
+                <!-- Ảnh Nông Trại Nổi Bật -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                    <div class="rounded-xl overflow-hidden shadow-xl transform hover:scale-[1.02] transition duration-500">
+                        <img src="https://placehold.co/600x400/90EE90/FFFFFF?text=Vườn+Trái+Cây" alt="Vườn trái cây trĩu quả" class="w-full h-64 object-cover">
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-xl transform hover:scale-[1.02] transition duration-500">
+                        <img src="https://placehold.co/600x400/8FBC8F/FFFFFF?text=Khu+Trồng+Rau+Sạch" alt="Khu trồng rau xanh mướt" class="w-full h-64 object-cover">
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-xl transform hover:scale-[1.02] transition duration-500">
+                        <img src="https://placehold.co/600x400/6B8E23/FFFFFF?text=Homestay+Bình+Yên" alt="Homestay giữa đồng lúa" class="w-full h-64 object-cover">
+                    </div>
+                </div>
+
+                <!-- Tour Nổi Bật -->
+                <h2 class="section-title text-3xl font-bold text-gray-800 mb-8 mx-auto text-center">Tour Nổi Bật Trong Tháng</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Tour 1 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col md:flex-row gap-4 border-t-4 border-farm-green">
+                        <img src="https://placehold.co/200x150/F0E68C/333333?text=Hái+Dâu" alt="Tour Hái Dâu Tây" class="rounded-lg w-full md:w-48 h-36 object-cover flex-shrink-0">
+                        <div>
+                            <h3 class="text-xl font-semibold text-farm-brown mb-2">1. Tour Nửa Ngày: "Bé Tập Làm Nông"</h3>
+                            <p class="text-gray-600 mb-3 text-sm">Trải nghiệm hái dâu tây, trồng cây con, và làm bánh từ nông sản. Lý tưởng cho gia đình có trẻ nhỏ.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-red-500">450.000 VNĐ/khách</span>
+                                <a href="#quick-booking-section" class="text-farm-green font-medium hover:underline">Đặt chỗ &gt;</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tour 2 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col md:flex-row gap-4 border-t-4 border-farm-brown">
+                        <img src="https://placehold.co/200x150/D2B48C/333333?text=Bắt+Cá" alt="Tour Cắm Trại và Bắt Cá" class="rounded-lg w-full md:w-48 h-36 object-cover flex-shrink-0">
+                        <div>
+                            <h3 class="text-xl font-semibold text-farm-brown mb-2">2. Tour 2 Ngày 1 Đêm: "Thư Giãn Đồng Quê"</h3>
+                            <p class="text-gray-600 mb-3 text-sm">Cắm trại, học kỹ năng sinh tồn, đốt lửa trại và thưởng thức bữa tối BBQ nông sản tươi.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-red-500">1.800.000 VNĐ/khách</span>
+                                <a href="#quick-booking-section" class="text-farm-green font-medium hover:underline">Đặt chỗ &gt;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Đặt Chỗ Nhanh (Quick Booking) -->
+                <div id="quick-booking-section" class="mt-16 bg-white p-8 rounded-xl shadow-2xl max-w-xl mx-auto border-4 border-farm-green/50">
+                    <h2 class="text-2xl font-bold text-farm-green mb-6 text-center">Đặt Chỗ Nhanh</h2>
+                    <form id="quickBookingForm">
+                        <div class="mb-4">
+                            <label for="tour" class="block text-sm font-medium text-gray-700">Chọn Tour:</label>
+                            <select id="tour" name="tour" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 border focus:ring-farm-green focus:border-farm-green">
+                                <option value="" disabled selected>-- Chọn một tour --</option>
+                                <option value="be_tap_lam_nong">Bé Tập Làm Nông (Nửa Ngày)</option>
+                                <option value="thu_gian_dong_que">Thư Giãn Đồng Quê (2N1Đ)</option>
+                                <option value="custom_tour">Tour Tự Chọn</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label for="date" class="block text-sm font-medium text-gray-700">Ngày Khởi Hành Mong Muốn:</label>
+                            <input type="date" id="date" name="date" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 border focus:ring-farm-green focus:border-farm-green">
+                        </div>
+                        <div class="mb-6">
+                            <label for="guests" class="block text-sm font-medium text-gray-700">Số Lượng Khách:</label>
+                            <input type="number" id="guests" name="guests" min="1" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 border focus:ring-farm-green focus:border-farm-green" placeholder="Ví dụ: 4">
+                        </div>
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-full shadow-md text-sm font-medium text-white bg-farm-green hover:bg-green-700 transition duration-300">
+                            Gửi Yêu Cầu Đặt Chỗ
+                        </button>
+                    </form>
+                    <p id="booking-message" class="mt-4 text-center text-sm text-green-600 hidden font-semibold">Cảm ơn bạn! Yêu cầu của bạn đã được gửi. Chúng tôi sẽ liên hệ lại sớm!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TRANG TOUR & TRẢI NGHIỆM (#tours) -->
+        <section id="tours" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-title text-4xl font-extrabold text-gray-800 mb-12 mx-auto text-center">Các Tour Trải Nghiệm Chi Tiết</h2>
+
+                <!-- Tour Chi Tiết: Tour Trọn Ngày "Nông Dân Thực Thụ" -->
+                <div class="bg-gray-50 p-6 sm:p-10 rounded-xl shadow-2xl mb-12 border-l-8 border-farm-green">
+                    <h3 class="text-3xl font-bold text-farm-green mb-4">Tour Trọn Ngày: Nông Dân Thực Thụ</h3>
+                    <p class="text-lg text-gray-700 mb-6">Một ngày đắm mình hoàn toàn vào cuộc sống nông thôn, học hỏi quy trình canh tác bền vững từ A đến Z.</p>
+
+                    <!-- Lịch Trình (Itinerary) -->
+                    <div class="mb-8">
+                        <h4 class="text-xl font-semibold text-farm-brown mb-4">Lịch Trình Trong Ngày</h4>
+                        <ol class="border-l-2 border-farm-green space-y-4 ml-2 pl-4">
+                            <li class="relative">
+                                <div class="absolute w-3 h-3 bg-farm-green rounded-full mt-1.5 -left-[10px] border border-white"></div>
+                                <p class="font-medium text-gray-800">7:00 - 8:00: Đón khách, ăn sáng nhẹ với nông sản.</p>
+                            </li>
+                            <li class="relative">
+                                <div class="absolute w-3 h-3 bg-farm-green rounded-full mt-1.5 -left-[10px] border border-white"></div>
+                                <p class="font-medium text-gray-800">8:00 - 10:00: Trải nghiệm **Học trồng và chăm sóc** (cày đất, gieo hạt).</p>
+                            </li>
+                            <li class="relative">
+                                <div class="absolute w-3 h-3 bg-farm-green rounded-full mt-1.5 -left-[10px] border border-white"></div>
+                                <p class="font-medium text-gray-800">10:00 - 12:00: **Thu hoạch trái cây theo mùa** (cam, dâu, ổi...).</p>
+                            </li>
+                            <li class="relative">
+                                <div class="absolute w-3 h-3 bg-farm-green rounded-full mt-1.5 -left-[10px] border border-white"></div>
+                                <p class="font-medium text-gray-800">12:00 - 13:30: Ăn trưa BBQ Nông Trại (dùng chính nông sản thu hoạch).</p>
+                            </li>
+                            <li class="relative">
+                                <div class="absolute w-3 h-3 bg-farm-green rounded-full mt-1.5 -left-[10px] border border-white"></div>
+                                <p class="font-medium text-gray-800">13:30 - 15:30: **Lớp học làm bánh hoặc thủ công** (gói bánh tét/bánh ú).</p>
+                            </li>
+                            <li class="relative">
+                                <div class="absolute w-3 h-3 bg-farm-green rounded-full mt-1.5 -left-[10px] border border-white"></div>
+                                <p class="font-medium text-gray-800">15:30 - 17:00: Tắm bùn/ngâm chân thảo dược, chia tay và tặng quà nông sản.</p>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Hoạt Động Nổi Bật (Activities) -->
+                    <div class="mb-10">
+                        <h4 class="text-xl font-semibold text-farm-brown mb-4">Các Hoạt Động Chính</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="activity-card text-center bg-white p-4 rounded-lg shadow-md transition duration-300">
+                                <svg class="w-8 h-8 mx-auto mb-2 text-farm-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.657 0 3 .895 3 2s-1.343 2-3 2-3-.895-3-2 1.343-2 3-2zM21 12a9 9 0 11-18 0 9 9 0 0118 0zM12 14v6m-3-3h6"></path></svg>
+                                <p class="text-sm font-medium">Hái Trái Cây</p>
+                            </div>
+                            <div class="activity-card text-center bg-white p-4 rounded-lg shadow-md transition duration-300">
+                                <svg class="w-8 h-8 mx-auto mb-2 text-farm-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.857 2.153l-2.54 9A2 2 0 0117.46 23H6.54a2 2 0 01-1.857-2.847l-2.54-9A2 2 0 014.504 10H9m11.516 0A9.957 9.957 0 0012 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10z"></path></svg>
+                                <p class="text-sm font-medium">Học Trồng & Gieo Hạt</p>
+                            </div>
+                            <div class="activity-card text-center bg-white p-4 rounded-lg shadow-md transition duration-300">
+                                <svg class="w-8 h-8 mx-auto mb-2 text-farm-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.657 0 3 .895 3 2s-1.343 2-3 2-3-.895-3-2 1.343-2 3-2zM19 18a7 7 0 00-14 0h14z"></path></svg>
+                                <p class="text-sm font-medium">Lớp Làm Bánh</p>
+                            </div>
+                            <div class="activity-card text-center bg-white p-4 rounded-lg shadow-md transition duration-300">
+                                <svg class="w-8 h-8 mx-auto mb-2 text-farm-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                                <p class="text-sm font-medium">BBQ Nông Trại</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bảng Giá (Pricing) -->
+                    <div>
+                        <h4 class="text-xl font-semibold text-farm-brown mb-4">Bảng Giá Tour</h4>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200 rounded-lg overflow-hidden shadow-md">
+                                <thead class="bg-farm-green text-white">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Đối Tượng</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Giá Tour/Khách</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Ghi Chú</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Người Lớn</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-red-500 font-semibold">950.000 VNĐ</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Bao gồm tất cả hoạt động, 2 bữa ăn, quà tặng.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Trẻ Em (5-12 tuổi)</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-red-500 font-semibold">600.000 VNĐ</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Có chương trình riêng cho trẻ.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Trẻ Em (Dưới 5 tuổi)</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-red-500 font-semibold">Miễn Phí</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Đi kèm người lớn.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                     <a href="#quick-booking-section" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full shadow-lg text-white bg-farm-brown hover:bg-farm-green transition duration-300 transform hover:scale-105">
+                        Đặt Tour Ngay Hôm Nay
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TRANG ĐÁNH GIÁ & LIÊN HỆ (#reviews) -->
+        <section id="reviews" class="py-16 md:py-24 bg-farm-cream">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-title text-4xl font-extrabold text-gray-800 mb-12 mx-auto text-center">Khách Hàng Nói Gì Về Chúng Tôi</h2>
+
+                <!-- Đánh Giá (Testimonials) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                    <!-- Review 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-farm-brown">
+                        <div class="flex items-center mb-4">
+                            <span class="text-yellow-400 text-2xl mr-1">★★★★★</span>
+                            <span class="text-sm font-semibold text-gray-700">Tuyệt Vời!</span>
+                        </div>
+                        <p class="italic text-gray-600 mb-4">"Cả gia đình tôi đã có một ngày cuối tuần ý nghĩa tại Nông Trại Xanh. Trẻ con thích mê hoạt động hái trái và tự tay gieo hạt. Thức ăn tươi ngon và không khí trong lành!"</p>
+                        <p class="font-bold text-farm-green">- Chị Ngọc Anh (TP.HCM)</p>
+                    </div>
+                    <!-- Review 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-farm-brown">
+                        <div class="flex items-center mb-4">
+                            <span class="text-yellow-400 text-2xl mr-1">★★★★★</span>
+                            <span class="text-sm font-semibold text-gray-700">Kỷ Niệm Khó Quên!</span>
+                        </div>
+                        <p class="italic text-gray-600 mb-4">"Tour 2 Ngày 1 Đêm quá tuyệt vời! Đã lâu lắm rồi tôi mới được ngắm sao đêm và tham gia buổi lửa trại ấm cúng như vậy. Rất đáng tiền cho trải nghiệm chữa lành."</p>
+                        <p class="font-bold text-farm-green">- Anh Minh Khôi (Hà Nội)</p>
+                    </div>
+                    <!-- Review 3 -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-farm-brown">
+                        <div class="flex items-center mb-4">
+                            <span class="text-yellow-400 text-2xl mr-1">★★★★★</span>
+                            <span class="text-sm font-semibold text-gray-700">Dịch Vụ Chuyên Nghiệp!</span>
+                        </div>
+                        <p class="italic text-gray-600 mb-4">"Đội ngũ hướng dẫn nhiệt tình và am hiểu về nông nghiệp. Tôi học được rất nhiều điều mới. Đã giới thiệu cho công ty tổ chức team building tại đây."</p>
+                        <p class="font-bold text-farm-green">- Cô Thu Thảo (Biên Hòa)</p>
+                    </div>
+                </div>
+
+                <!-- Ảnh Từ Khách Hàng (Mock Gallery) -->
+                <h3 class="text-2xl font-bold text-farm-brown mb-6 text-center">Khoảnh Khắc Của Du Khách</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-16">
+                    <div class="rounded-lg overflow-hidden shadow-md">
+                         <img src="https://placehold.co/400x400/8B4513/FFFFFF?text=Khách+Hàng+1" alt="Ảnh khách hái rau" class="w-full h-32 sm:h-48 object-cover hover:opacity-90 transition duration-300">
+                    </div>
+                    <div class="rounded-lg overflow-hidden shadow-md">
+                        <img src="https://placehold.co/400x400/D2B48C/333333?text=Khách+Hàng+2" alt="Ảnh gia đình cắm trại" class="w-full h-32 sm:h-48 object-cover hover:opacity-90 transition duration-300">
+                    </div>
+                    <div class="rounded-lg overflow-hidden shadow-md">
+                        <img src="https://placehold.co/400x400/90EE90/333333?text=Khách+Hàng+3" alt="Ảnh trẻ em vui chơi" class="w-full h-32 sm:h-48 object-cover hover:opacity-90 transition duration-300">
+                    </div>
+                    <div class="rounded-lg overflow-hidden shadow-md">
+                        <img src="https://placehold.co/400x400/A0522D/FFFFFF?text=Khách+Hàng+4" alt="Ảnh nhóm bạn bên lửa trại" class="w-full h-32 sm:h-48 object-cover hover:opacity-90 transition duration-300">
+                    </div>
+                </div>
+
+                <!-- Form Liên Hệ (Contact Form) -->
+                <div class="max-w-xl mx-auto bg-white p-8 rounded-xl shadow-2xl border-4 border-farm-brown/50">
+                    <h3 class="text-2xl font-bold text-farm-brown mb-6 text-center">Liên Hệ Với Chúng Tôi</h3>
+                    <form id="contactForm">
+                        <div class="mb-4">
+                            <label for="name" class="block text-sm font-medium text-gray-700">Họ và Tên:</label>
+                            <input type="text" id="name" name="name" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 border focus:ring-farm-brown focus:border-farm-brown" placeholder="Nguyễn Văn A">
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email:</label>
+                            <input type="email" id="email" name="email" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 border focus:ring-farm-brown focus:border-farm-brown" placeholder="email@example.com">
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-medium text-gray-700">Nội Dung:</label>
+                            <textarea id="message" name="message" rows="4" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 border focus:ring-farm-brown focus:border-farm-brown" placeholder="Bạn muốn hỏi về tour nào?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-full shadow-md text-sm font-medium text-white bg-farm-brown hover:bg-farm-green transition duration-300">
+                            Gửi Liên Hệ
+                        </button>
+                    </form>
+                    <p id="contact-message" class="mt-4 text-center text-sm text-farm-brown hidden font-semibold">Cảm ơn bạn! Tin nhắn của bạn đã được gửi thành công. Chúng tôi sẽ phản hồi sớm nhất.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto text-center px-4">
+            <p class="mb-2">&copy; 2025 Nông Trại Xanh. Tất cả quyền được bảo lưu.</p>
+            <p class="text-sm text-gray-400">Địa chỉ:tỉnh Sơn La,Huyện mộc châu  | Điện thoại: 034-376-8078</p>
+            <div class="flex justify-center space-x-4 mt-3">
+                <a href="#" class="text-gray-400 hover:text-white transition duration-300">Facebook</a>
+                <a href="#" class="text-gray-400 hover:text-white transition duration-300">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript cho Menu Mobile và Form Handling
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function hideMobileMenu() {
+             mobileMenu.classList.add('hidden');
+        }
+
+        // Toggle Menu Mobile
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Xử lý Form Đặt Chỗ Nhanh
+        const quickBookingForm = document.getElementById('quickBookingForm');
+        const bookingMessage = document.getElementById('booking-message');
+
+        quickBookingForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            // Mô phỏng việc gửi dữ liệu thành công (trong môi trường thực tế sẽ là fetch/API call)
+            console.log('Form Đặt Chỗ đã được gửi:', {
+                tour: document.getElementById('tour').value,
+                date: document.getElementById('date').value,
+                guests: document.getElementById('guests').value,
+            });
+            
+            // Hiển thị thông báo thành công
+            bookingMessage.classList.remove('hidden');
+            quickBookingForm.reset(); // Xóa form
+
+            // Ẩn thông báo sau 5 giây
+            setTimeout(() => {
+                bookingMessage.classList.add('hidden');
+            }, 5000);
+        });
+
+        // Xử lý Form Liên Hệ
+        const contactForm = document.getElementById('contactForm');
+        const contactMessage = document.getElementById('contact-message');
+
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            // Mô phỏng việc gửi dữ liệu thành công
+            console.log('Form Liên Hệ đã được gửi:', {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value,
+            });
+
+            // Hiển thị thông báo thành công
+            contactMessage.classList.remove('hidden');
+            contactForm.reset(); // Xóa form
+
+            // Ẩn thông báo sau 5 giây
+            setTimeout(() => {
+                contactMessage.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
